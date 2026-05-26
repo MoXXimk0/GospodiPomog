@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ZFLIX — Просмотр фильма</title>
+    <style>
+        /* Базовые настройки фона и шрифтов */
+        body {
+            margin: 0;
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            background-color: #000;
+            background-image: 
+                linear-gradient(180deg, rgba(0,0,0,0.9) 0%, rgba(0,0,0,0.7) 50%, rgba(0,0,0,0.9) 100%),
+                url('Photo/Background.jpg');
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            background-attachment: fixed;
+            color: white;
+            min-height: 100vh;
+        }
+
+        /* Навигационная панель */
+        .navbar {
+            display: flex;
+            align-items: center;
+            background-color: rgba(0, 0, 0, 0.95);
+            padding: 15px 50px;
+            border-bottom: 2px solid #007BFF;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-sizing: border-box;
+        }
+
+        .logo img {
+            height: 60px;
+            width: auto;
+            margin-right: 50px;
+            display: block;
+        }
+
+        .menu {
+            display: flex;
+            gap: 40px;
+        }
+
+        .menu a {
+            text-decoration: none;
+            color: white;
+            font-size: 20px;
+            transition: 0.3s;
+            opacity: 0.7;
+        }
+
+        .menu a:hover {
+            color: #007BFF;
+            opacity: 1;
+        }
+
+        /* Основной контент */
+        .movie-content {
+            max-width: 1200px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        .back-link {
+            display: inline-block;
+            margin-bottom: 20px;
+            color: #888;
+            text-decoration: none;
+            font-size: 16px;
+            transition: 0.3s;
+        }
+
+        .back-link:hover {
+            color: #007BFF;
+        }
+
+        /* Шапка фильма */
+        .movie-info-header {
+            margin-bottom: 30px;
+        }
+
+        .movie-info-header h1 {
+            font-size: 56px;
+            margin: 0;
+            text-transform: uppercase;
+            letter-spacing: -1px;
+        }
+
+        .movie-info-header h1 span {
+            color: #007BFF;
+        }
+
+        .meta-tags {
+            margin-top: 10px;
+            display: flex;
+            gap: 15px;
+            color: #007BFF;
+            font-weight: bold;
+            font-size: 18px;
+        }
+
+        /* Локальный медиаплеер */
+        .player-wrapper {
+            width: 100%;
+            background: #000;
+            border-radius: 20px;
+            border: 2px solid #333;
+            overflow: hidden;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.8), 0 0 20px rgba(0, 123, 255, 0.1);
+            margin-bottom: 40px;
+        }
+
+        .player-wrapper video {
+            width: 100%;
+            display: block;
+            outline: none;
+        }
+
+        /* Блок описания */
+        .details-grid {
+            display: grid;
+            grid-template-columns: 1fr 350px;
+            gap: 40px;
+            background: rgba(20, 20, 20, 0.6);
+            backdrop-filter: blur(15px);
+            padding: 40px;
+            border-radius: 20px;
+            border: 1px solid #222;
+        }
+
+        .description h2 {
+            font-size: 28px;
+            margin-top: 0;
+            margin-bottom: 20px;
+            border-left: 4px solid #007BFF;
+            padding-left: 15px;
+        }
+
+        .description p {
+            font-size: 18px;
+            line-height: 1.7;
+            color: #ccc;
+        }
+
+        /* Сайдбар с характеристиками */
+        .specs-sidebar {
+            border-left: 1px solid #333;
+            padding-left: 40px;
+        }
+
+        .spec-item {
+            margin-bottom: 25px;
+        }
+
+        .spec-label {
+            display: block;
+            font-size: 12px;
+            color: #666;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 5px;
+        }
+
+        .spec-value {
+            font-size: 17px;
+            color: #fff;
+        }
+
+        footer {
+            text-align: center;
+            padding: 60px;
+            color: #444;
+            letter-spacing: 1px;
+        }
+
+        /* Адаптация под мобильные устройства */
+        @media (max-width: 900px) {
+            .details-grid {
+                grid-template-columns: 1fr;
+            }
+            .specs-sidebar {
+                border-left: none;
+                border-top: 1px solid #333;
+                padding-left: 0;
+                padding-top: 30px;
+            }
+            .movie-info-header h1 {
+                font-size: 36px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<header class="navbar">
+    <div class="logo">
+        <img src="../Photo/logo.jpg" alt="ZFLIX">
+    </div>
+    <nav class="menu">
+        <a href="../glav.html">Главная</a>
+        <a href="../kategor.html">Категории</a>
+        <a href="../reki.html">Рекомендовано</a>
+        <a href="../pred.html">Предложка</a>
+    </nav>
+</header>
+
+<main class="movie-content">
+    
+
+    <div class="movie-info-header">
+        <h1><span>Тетрадь смерти</span></h1>
+        <div class="meta-tags">
+            <span>2006</span>
+            <span>•</span>
+            <span>Аниме</span>
+            <span>•</span>
+            <span>4K UltraHD</span>
+        </div>
+    </div>
+
+    <!-- Плеер для твоего видео -->
+    <div class="player-wrapper">
+        <video controls preload="metadata">
+            <!-- Удалили атрибут poster, теперь будет виден первый кадр видео -->
+            <source src="../movie/TS.mp4" type="video/mp4">
+            Ваш браузер не поддерживает видео.
+        </video> 
+    </div>
+    <!-- Инфо-блок -->
+    <section class="details-grid">
+        <div class="description">
+            <h2>О сюжете</h2>
+            <p>
+                «Тетрадь смерти» — манга автора Цугуми Обы, проиллюстрированная Такэси Обатой, выпускавшаяся в журнале Weekly Shonen Jump с 1 декабря 2003 года по 15 мая 2006 года. Согласно опросу, проведённому в 2007 году министерством культуры Японии, занимает 10-е место среди лучшей манги всех времён.
+            </p>
+            
+        </div>
+
+        <div class="specs-sidebar">
+            <div class="spec-item">
+                <span class="spec-label">Режиссер</span>
+                <span class="spec-value">Цугуми Оба</span>
+            </div>
+            <div class="spec-item">
+                <span class="spec-label">В главных ролях</span>
+                <span class="spec-value">L, Лайт Ягами</span>
+            </div>
+            <div class="spec-item">
+                <span class="spec-label">Жанр</span>
+                <span class="spec-value">Драма, Экшен, Аниме</span>
+            </div>
+            <div class="spec-item">
+                <span class="spec-label">Оценка ZFLIX</span>
+                <span class="spec-value" style="color: #007BFF; font-weight: bold;">9.8 / 10</span>
+            </div>
+        </div>
+    </section>
+</main>
+
+<footer>
+    &copy; 2026 ZFLIX — Твой личный кинозал.
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ZFLIX — Твой персональный кинозал</title>
+    <style>
+        body {
+            margin: 0;
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            background-color: #000; /* Глубокий черный */
+            background-image: 
+                linear-gradient(180deg, rgba(0,0,0,0.8) 0%, rgba(0,0,0,0.4) 50%, rgba(0,0,0,0.9) 100%),
+                url('Photo/Background.jpg');
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            background-attachment: fixed;
+            color: white;
+            line-height: 1.6;
+            /* Компенсируем высоту фиксированной шапки, чтобы hero не обрезался */
+            padding-top: 92px; 
+        }
+
+        /* Навигация */
+        .navbar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between; /* РАСПРЕДЕЛЯЕМ ЭЛЕМЕНТЫ ПО КРАЯМ */
+            background-color: rgba(0, 0, 0, 0.95);
+            padding: 15px 50px;
+            border-bottom: 2px solid #007BFF;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            box-sizing: border-box;
+        }
+
+        /* Левая часть: логотип и меню вместе */
+        .nav-left {
+            display: flex;
+            align-items: center;
+        }
+
+        .logo img {
+            height: 60px;
+            width: auto;
+            margin-right: 50px;
+        }
+
+        .menu {
+            display: flex;
+            gap: 40px;
+        }
+
+        .menu a {
+            text-decoration: none;
+            color: white;
+            font-size: 20px;
+            transition: 0.3s;
+            opacity: 0.8;
+        }
+
+        .menu a:hover, .menu a.active {
+            color: #007BFF;
+            opacity: 1;
+        }
+
+        /* Правая часть: Кнопка авторизации */
+        .auth-block {
+            display: flex;
+            align-items: center;
+        }
+
+        .auth-btn {
+            display: inline-block;
+            background: transparent;
+            color: white;
+            border: 2px solid #007BFF;
+            padding: 10px 25px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-size: 18px;
+            font-weight: 600;
+            transition: 0.3s;
+            cursor: pointer;
+        }
+
+        .auth-btn:hover {
+            background: #007BFF;
+            box-shadow: 0 0 15px rgba(0, 123, 255, 0.5);
+            transform: translateY(-2px);
+        }
+
+        /* Главный экран приветствия */
+        .hero {
+            /* Вычитаем padding-top из общей высоты экрана */
+            height: calc(100vh - 92px); 
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 0 20px;
+            box-sizing: border-box;
+        }
+
+        .hero-badge {
+            border: 2px solid #007BFF;
+            padding: 8px 25px;
+            border-radius: 50px;
+            font-size: 14px;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            margin-bottom: 30px;
+            background: rgba(0, 123, 255, 0.1);
+        }
+
+        .hero h1 {
+            font-size: clamp(40px, 8vw, 90px);
+            margin: 0;
+            text-transform: uppercase;
+            letter-spacing: -2px;
+            line-height: 1;
+        }
+
+        .hero h1 span {
+            color: #007BFF;
+        }
+
+        .hero p {
+            font-size: clamp(18px, 3vw, 28px);
+            max-width: 800px;
+            color: #ccc;
+            margin: 20px 0 40px;
+        }
+
+        /* Блок подробного пояснения */
+        .about-section {
+            background: rgba(0, 0, 0, 0.8);
+            backdrop-filter: blur(10px);
+            padding: 100px 20px;
+            border-top: 1px solid #222;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .about-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+            margin-top: 60px; /* Убрана опечатка 'пойдет' */
+        }
+
+        .feature-box {
+            background: #111;
+            padding: 40px;
+            border-radius: 20px;
+            border: 1px solid #333;
+            transition: 0.3s;
+        }
+
+        .feature-box:hover {
+            border-color: #007BFF;
+            transform: translateY(-5px);
+        }
+
+        .feature-box h3 {
+            color: #007BFF;
+            font-size: 24px;
+            margin-bottom: 15px;
+        }
+
+        .feature-box p {
+            color: #999;
+            font-size: 16px;
+        }
+
+        .cta-button {
+            display: inline-block;
+            background: #007BFF;
+            color: white;
+            padding: 18px 45px;
+            border-radius: 10px;
+            text-decoration: none;
+            font-size: 20px;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .cta-button:hover {
+            background: #0056b3;
+            transform: scale(1.05);
+            box-shadow: 0 0 20px rgba(0, 123, 255, 0.4);
+        }
+
+        footer {
+            padding: 50px;
+            text-align: center;
+            border-top: 1px solid #222;
+            color: #555;
+        }
+    </style>
+</head>
+<body>
+
+<header class="navbar">
+    <div class="nav-left">
+        <div class="logo">
+            <img src="Photo/logo.jpg" alt="ZFLIX">
+        </div>
+        <nav class="menu">
+            <a href="glav.html" class="active">Главная</a>
+            <a href="kategor.html">Категории</a>
+            <a href="reki.html">Рекомендовано</a>
+            <a href="pred.html">Предложка</a>
+        </nav>
+    </div>
+
+    <div class="auth-block" id="nav-auth-block">
+        <a href="auth.html" class="auth-btn">Войти</a>
+    </div>
+</header>
+
+<main>
+    <section class="hero">
+        <div class="hero-badge">Премиальный доступ к кино</div>
+        <h1>ДОБРО ПОЖАЛОВАТЬ В <span>ZFLIX</span></h1>
+        <p>Твой персональный кинозал, где собраны лучшие новинки и проверенная временем классика в идеальном качестве.</p>
+        <a href="kategor.html" class="cta-button">Перейти к просмотру</a>
+    </section>
+
+    <section class="about-section">
+        <div class="container">
+            <h2 style="font-size: 40px; text-align: center;">Почему выбирают нас?</h2>
+            
+            <div class="about-grid">
+                <div class="feature-box">
+                    <h3>Эксклюзивный контент</h3>
+                    <p>Мы находим редкие релизы и новинки кинопроката раньше всех. Никакого мусора — только то, что действительно стоит твоего времени.</p>
+                </div>
+
+                <div class="feature-box">
+                    <h3>Высокое качество</h3>
+                    <p>Забудь про «экранки». На ZFLIX контент представлен в максимально доступном качестве с чистым звуком и оригинальными дорожками.</p>
+                </div>
+
+                <div class="feature-box">
+                    <h3>Удобная предложка</h3>
+                    <p>Не знаешь, что посмотреть? Напиши нам в «Предложку», и мы добавим твой любимый фильм в библиотеку в кратчайшие сроки.</p>
+                </div>
+            </div>
+
+            <div style="text-align: center; margin-top: 80px;">
+                <p style="font-size: 22px; color: #fff;">ZFLIX — это не просто сайт, это сообщество ценителей хорошего кино.</p>
+            </div>
+        </div>
+    </section>
+</main>
+
+<footer>
+    &copy; 2026 ZFLIX Project. Создано для комфортного просмотра.
+</footer>
+
+<script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+    import { getAuth, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+    import { getFirestore, doc, getDoc } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+    const firebaseConfig = {
+        apiKey: "AIzaSyAX14JbMj9YTy4koLRg-JjA2LHsMwt9nDM",
+        authDomain: "zflix-46948.firebaseapp.com",
+        projectId: "zflix-46948",
+        storageBucket: "zflix-46948.firebasestorage.app",
+        messagingSenderId: "280835647904",
+        appId: "1:280835647904:web:58a14c25fee2502f7c5cc5",
+        measurementId: "G-8C5VWZDH51"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+    const db = getFirestore(app);
+
+    async function handleSignOut() {
+        try {
+            await signOut(auth);
+            window.location.reload();
+        } catch (error) {
+            console.error('Ошибка при выходе:', error);
+        }
+    }
+
+    onAuthStateChanged(auth, async (user) => {
+        const navAuthBlock = document.getElementById('nav-auth-block');
+        if (!navAuthBlock) return;
+
+        if (user) {
+            const userDocRef = doc(db, 'users', user.uid);
+            let username = "Пользователь";
+            
+            try {
+                const userDoc = await getDoc(userDocRef);
+                if (userDoc.exists()) {
+                    username = userDoc.data().username || username;
+                }
+            } catch (error) {
+                console.error("Ошибка чтения Firestore:", error);
+            }
+
+            navAuthBlock.innerHTML = `
+                <div class="user-greeting" style="font-size: 18px; color: #ccc; display: inline-block; margin-right: 15px; font-family: sans-serif;">
+                    Привет, <span style="color: #007BFF; font-weight: bold;">${username}</span>!
+                </div>
+                <button class="auth-btn" id="nav-logout-btn">Выйти</button>
+            `;
+            
+            document.getElementById('nav-logout-btn').addEventListener('click', handleSignOut);
+        } else {
+            navAuthBlock.innerHTML = `<a href="auth.html" class="auth-btn">Войти</a>`;
+        }
+    });
+</script>
+
+</body>
+</html>

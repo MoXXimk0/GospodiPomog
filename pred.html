@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ZFLIX — Предложка</title>
+    <style>
+        body {
+            margin: 0;
+            font-family: 'Segoe UI', Arial, sans-serif;
+            background-color: #000;
+            background-image: 
+                linear-gradient(180deg, rgba(0,0,0,0.8) 0%, rgba(0,0,0,0.6) 50%, rgba(0,0,0,0.9) 100%),
+                url('Photo/Background.jpg');
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            background-attachment: fixed;
+            color: white;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* Навигация */
+        .navbar {
+            display: flex;
+            align-items: center;
+            background-color: rgba(0, 0, 0, 0.95);
+            padding: 15px 50px;
+            border-bottom: 2px solid #007BFF;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .logo img {
+            height: 60px;
+            width: auto;
+            margin-right: 50px;
+        }
+
+        .menu {
+            display: flex;
+            gap: 40px;
+        }
+
+        .menu a {
+            text-decoration: none;
+            color: white;
+            font-size: 20px;
+            transition: 0.3s;
+            opacity: 0.7;
+        }
+
+        .menu a:hover, .menu a.active {
+            color: #007BFF;
+            opacity: 1;
+        }
+
+        /* Контейнер формы */
+        .main-content {
+            flex-grow: 1;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 40px 20px;
+        }
+
+        .container {
+            background: rgba(20, 20, 20, 0.8);
+            backdrop-filter: blur(15px);
+            padding: 40px;
+            border-radius: 20px;
+            border: 1px solid #333;
+            width: 100%;
+            max-width: 450px;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+        }
+
+        h2 {
+            font-size: 28px;
+            margin-bottom: 10px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        h2 span {
+            color: #007BFF;
+        }
+
+        p.subtitle {
+            color: #888;
+            margin-bottom: 30px;
+            font-size: 14px;
+        }
+
+        input {
+            width: 100%;
+            padding: 15px;
+            margin: 15px 0;
+            background: #111;
+            border: 1px solid #444;
+            border-radius: 10px;
+            color: white;
+            font-size: 16px;
+            box-sizing: border-box;
+            transition: 0.3s;
+        }
+
+        input:focus {
+            outline: none;
+            border-color: #007BFF;
+            box-shadow: 0 0 10px rgba(0, 123, 255, 0.3);
+        }
+
+        .btn-group {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            margin-top: 10px;
+        }
+
+        button {
+            padding: 15px;
+            border-radius: 10px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+            border: none;
+        }
+
+        #sendBtn {
+            background-color: #007BFF;
+            color: white;
+        }
+
+        #sendBtn:hover {
+            background-color: #005ec3;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0, 123, 255, 0.4);
+        }
+
+        #testBtn {
+            background-color: transparent;
+            color: #888;
+            border: 1px solid #444;
+            font-size: 13px;
+        }
+
+        #testBtn:hover {
+            color: white;
+            border-color: white;
+        }
+
+        button:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        /* Статусы */
+        #status {
+            margin-top: 20px;
+            font-size: 14px;
+            padding: 12px;
+            border-radius: 8px;
+            display: none; /* Скрыт по умолчанию */
+        }
+
+        .error { background: rgba(255, 0, 0, 0.1); color: #ff4444; border: 1px solid #ff4444; display: block !important; }
+        .success { background: rgba(0, 255, 0, 0.1); color: #00ff88; border: 1px solid #00ff88; display: block !important; }
+        .info { background: rgba(0, 123, 255, 0.1); color: #007BFF; border: 1px solid #007BFF; display: block !important; }
+        
+        .auth-block {
+            display: flex;
+            align-items: center;
+        }
+
+        .auth-btn {
+            display: inline-block;
+            background: transparent;
+            color: white;
+            border: 2px solid #007BFF;
+            padding: 10px 25px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-size: 18px;
+            font-weight: 600;
+            transition: 0.3s;
+            cursor: pointer;
+        }
+
+        .auth-btn:hover {
+            background: #007BFF;
+            box-shadow: 0 0 15px rgba(0, 123, 255, 0.5);
+            transform: translateY(-2px);
+        }
+        
+        .menu {
+            display: flex;
+            gap: 40px;
+            margin-right: auto; /* Вот эта строчка прижмет кнопку 'Войти' вправо */
+        }
+    </style>
+</head>
+<body>
+
+<header class="navbar">
+    <div class="logo">
+        <img src="Photo/logo.jpg" alt="ZFLIX">
+    </div>
+    <nav class="menu">
+        <a href="glav.html">Главная</a>
+        <a href="kategor.html">Категории</a>
+        <a href="reki.html">Рекомендовано</a>
+        <a href="pred.html" class="active">Предложка</a>
+    </nav>
+    <div class="auth-block" id="nav-auth-block">
+        <a href="auth.html" class="auth-btn">Войти</a>
+    </div>
+</header>
+
+<main class="main-content">
+    <div class="container">
+        <h2>ХОЧУ <span>ФИЛЬМ</span></h2>
+        <p class="subtitle">Напишите название, и мы добавим его в библиотеку</p>
+        
+        <input type="text" id="messageInput" placeholder="Название фильма или ссылка...">
+        
+        <div class="btn-group">
+            <button id="sendBtn">Отправить запрос</button>
+            <button id="testBtn">Проверить связь с ботом</button>
+        </div>
+
+        <div id="status"></div>
+    </div>
+</main>
+
+<script>
+    const BOT_TOKEN = '8599622125:AAH4h2iNzjpS5N9VKDx_Opk46bN06lAAdOQ';
+    const CHAT_ID = '1156678654';
+
+    const inputField = document.getElementById('messageInput');
+    const sendButton = document.getElementById('sendBtn');
+    const testButton = document.getElementById('testBtn');
+    const statusDiv = document.getElementById('status');
+
+    function showStatus(message, type) {
+        statusDiv.innerHTML = message;
+        statusDiv.className = '';
+        if (type === 'error') statusDiv.classList.add('error');
+        else if (type === 'success') statusDiv.classList.add('success');
+        else statusDiv.classList.add('info');
+    }
+
+    async function testBotConnection() {
+        showStatus('Диагностика...', 'info');
+        try {
+            const response = await fetch(`https://api.telegram.org/bot${BOT_TOKEN}/getMe`);
+            const result = await response.json();
+            if (result.ok) {
+                showStatus(`✅ Связь установлена! Бот @${result.result.username} готов.`, 'success');
+            } else {
+                showStatus('❌ Ошибка токена!', 'error');
+            }
+        } catch (e) {
+            showStatus('Ошибка сети', 'error');
+        }
+    }
+
+    async function sendMessageToTelegram(userText) {
+        if (!userText.trim()) {
+            showStatus('Сначала введите название!', 'error');
+            return;
+        }
+
+        sendButton.disabled = true;
+        sendButton.textContent = 'Отправка...';
+        showStatus('Обработка запроса...', 'info');
+
+        const formattedText = `<b>🎬 Новое предложение фильма:</b>\n\n${userText}`;
+        
+        try {
+            const response = await fetch(`https://api.telegram.org/bot${BOT_TOKEN}/sendMessage`, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                    chat_id: CHAT_ID,
+                    text: formattedText,
+                    parse_mode: 'HTML'
+                })
+            });
+
+            const result = await response.json();
+            if (result.ok) {
+                showStatus('Успешно! Мы скоро добавим этот фильм.', 'success');
+                inputField.value = '';
+            } else {
+                showStatus('Ошибка отправки. Проверьте /start у бота.', 'error');
+            }
+        } catch (e) {
+            showStatus('Ошибка соединения', 'error');
+        } finally {
+            sendButton.disabled = false;
+            sendButton.textContent = 'Отправить запрос';
+        }
+    }
+
+    sendButton.addEventListener('click', () => sendMessageToTelegram(inputField.value));
+    testButton.addEventListener('click', testBotConnection);
+    inputField.addEventListener('keypress', (e) => {
+        if (e.key === 'Enter') sendMessageToTelegram(inputField.value);
+    });
+</script>
+
+<script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+    import { getAuth, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+    import { getFirestore, doc, getDoc } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+    const firebaseConfig = {
+        apiKey: "AIzaSyAX14JbMj9YTy4koLRg-JjA2LHsMwt9nDM",
+        authDomain: "zflix-46948.firebaseapp.com",
+        projectId: "zflix-46948",
+        storageBucket: "zflix-46948.firebasestorage.app",
+        messagingSenderId: "280835647904",
+        appId: "1:280835647904:web:58a14c25fee2502f7c5cc5",
+        measurementId: "G-8C5VWZDH51"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+    const db = getFirestore(app);
+
+    async function handleSignOut() {
+        try {
+            await signOut(auth);
+            window.location.reload();
+        } catch (error) {
+            console.error('Ошибка при выходе:', error);
+        }
+    }
+
+    onAuthStateChanged(auth, async (user) => {
+        const navAuthBlock = document.getElementById('nav-auth-block');
+        if (!navAuthBlock) return;
+
+        if (user) {
+            const userDocRef = doc(db, 'users', user.uid);
+            let username = "Пользователь";
+            
+            try {
+                const userDoc = await getDoc(userDocRef);
+                if (userDoc.exists()) {
+                    username = userDoc.data().username || username;
+                }
+            } catch (error) {
+                console.error("Ошибка чтения Firestore:", error);
+            }
+
+            navAuthBlock.innerHTML = `
+                <div class="user-greeting" style="font-size: 18px; color: #ccc; display: inline-block; margin-right: 15px; font-family: sans-serif;">
+                    Привет, <span style="color: #007BFF; font-weight: bold;">${username}</span>!
+                </div>
+                <button class="auth-btn" id="nav-logout-btn">Выйти</button>
+            `;
+            
+            document.getElementById('nav-logout-btn').addEventListener('click', handleSignOut);
+        } else {
+            navAuthBlock.innerHTML = `<a href="auth.html" class="auth-btn">Войти</a>`;
+        }
+    });
+</script>
+
+</body>
+</html>

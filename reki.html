@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ZFLIX — Рекомендовано</title>
+    <style>
+        body {
+            margin: 0;
+            font-family: 'Segoe UI', Arial, sans-serif;
+            background-color: #000;
+            background-image: 
+                linear-gradient(180deg, rgba(0,0,0,0.8) 0%, rgba(0,0,0,0.6) 50%, rgba(0,0,0,0.9) 100%),
+                url('Photo/Background.jpg');
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            background-attachment: fixed;
+            color: white;
+        }
+
+        /* Навигация */
+        .navbar {
+            display: flex;
+            align-items: center;
+            background-color: rgba(0, 0, 0, 0.95);
+            padding: 15px 50px;
+            border-bottom: 2px solid #007BFF;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-sizing: border-box;
+        }
+
+        .logo img {
+            height: 60px;
+            width: auto;
+            margin-right: 50px;
+        }
+
+        .menu {
+            display: flex;
+            gap: 40px;
+            margin-right: auto;
+        }
+
+        .menu a {
+            text-decoration: none;
+            color: white;
+            font-size: 20px;
+            transition: 0.3s;
+            opacity: 0.7;
+        }
+
+        .menu a:hover, .menu a.active {
+            color: #007BFF;
+            opacity: 1;
+        }
+
+        /* Контент */
+        .content {
+            max-width: 1300px;
+            margin: 0 auto;
+            padding: 50px 20px;
+        }
+
+        .page-header {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .page-header h1 {
+            font-size: 42px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin: 0;
+        }
+
+        .page-header span {
+            color: #007BFF;
+        }
+
+        /* Сетка фильмов */
+        .movie-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 30px;
+        }
+
+        /* Карточка-ссылка */
+        .movie-card {
+            display: flex;
+            flex-direction: column;
+            text-decoration: none;
+            color: inherit;
+            transition: 0.3s;
+        }
+
+        /* Стили для картинок-постеров (Исправлено!) */
+        .movie-poster {
+            width: 100%;
+            aspect-ratio: 2/3; /* Пропорции кинопостера */
+            object-fit: cover; /* Красиво заполняет пространство без сжатия */
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid #333;
+            border-radius: 10px;
+            overflow: hidden;
+            transition: 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        /* Эффект наведения на постер */
+        .movie-card:hover .movie-poster {
+            transform: scale(1.05);
+            border-color: #007BFF;
+            box-shadow: 0 10px 20px rgba(0, 123, 255, 0.2);
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        /* Поле для названия */
+        .movie-title {
+            margin-top: 15px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid #222;
+            padding: 10px;
+            border-radius: 5px;
+            color: #ccc;
+            font-size: 14px;
+            text-align: center;
+            transition: 0.3s;
+        }
+
+        .movie-card:hover .movie-title {
+            color: white;
+            border-color: #444;
+            background: rgba(0, 123, 255, 0.1);
+        }
+
+        footer {
+            text-align: center;
+            padding: 50px;
+            color: #444;
+            font-size: 14px;
+        }
+
+        .auth-block {
+            display: flex;
+            align-items: center;
+        }
+
+        .auth-btn {
+            display: inline-block;
+            background: transparent;
+            color: white;
+            border: 2px solid #007BFF;
+            padding: 10px 25px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-size: 18px;
+            font-weight: 600;
+            transition: 0.3s;
+            cursor: pointer;
+        }
+
+        .auth-btn:hover {
+            background: #007BFF;
+            box-shadow: 0 0 15px rgba(0, 123, 255, 0.5);
+            transform: translateY(-2px);
+        }
+    </style>
+</head>
+<body>
+
+<header class="navbar">
+    <div class="logo">
+        <img src="Photo/logo.jpg" alt="ZFLIX">
+    </div>
+    <nav class="menu">
+        <a href="glav.html">Главная</a>
+        <a href="kategor.html">Категории</a>
+        <a href="reki.html" class="active">Рекомендовано</a>
+        <a href="pred.html">Предложка</a>
+    </nav>
+    <div class="auth-block" id="nav-auth-block">
+        <a href="auth.html" class="auth-btn">Войти</a>
+    </div>
+</header>
+
+<main class="content">
+
+    <div class="page-header">
+        <h1>Мои <span>Рекомендации</span></h1>
+    </div>
+
+    <div class="movie-grid">
+        
+        <a href="filmi/michael.html" class="movie-card">
+            <img src="Photo/michael.jpg" alt="Майкл Джексон" class="movie-poster">
+            <div class="movie-title">Майкл Джексон</div>
+        </a>
+
+        <a href="filmi/polniyraskolbas.html" class="movie-card">
+            <img src="Photo/polniyraskolbas.jpg" alt="полный расколбас" class="movie-poster">
+            <div class="movie-title">Полный расколбас</div>
+        </a>
+
+        <a href="filmi/michael.html" class="movie-card">
+            <img src="Photo/odindoma.jpg" alt="Один дома" class="movie-poster">
+            <div class="movie-title">Один дома</div>
+        </a>
+
+        <a href="filmi/joker.html" class="movie-card">
+            <img src="Photo/joker.jpg" alt="Майкл Джексон" class="movie-poster">
+            <div class="movie-title">Джокер</div>
+        </a>
+
+        <a href="filmi/volk.html" class="movie-card">
+            <img src="Photo/volk.jpg" alt="Майкл Джексон" class="movie-poster">
+            <div class="movie-title">Волк с Уолл-стрит</div>
+        </a>
+
+        <a href="filmi/krik.html" class="movie-card">
+            <img src="Photo/Scream_(2022).png" alt="Майкл Джексон" class="movie-poster">
+            <div class="movie-title">Крик</div>
+        </a>
+
+        <a href="filmi/dictator.html" class="movie-card">
+            <img src="Photo/dictator.jpg" alt="Майкл Джексон" class="movie-poster">
+            <div class="movie-title">Диктатор</div>
+        </a>
+
+        <a href="filmi/Besslavn.html" class="movie-card">
+            <img src="Photo/ubl.jpg" alt="Майкл Джексон" class="movie-poster">
+            <div class="movie-title">Бесславные ублюдки</div>
+        </a>
+
+        <a href="filmi/TS.html" class="movie-card">
+            <img src="Photo/tetrad-smerti_1-scaled.jpg" alt="Майкл Джексон" class="movie-poster">
+            <div class="movie-title">Тетрадь смерти</div>
+        </a>
+
+        <a href="filmi/interstellar.html" class="movie-card">
+            <img src="Photo/interst2014.jpg" alt="Майкл Джексон" class="movie-poster">
+            <div class="movie-title">Интерстеллар</div>
+        </a>
+
+    </div>
+</main>
+
+<footer>
+    &copy; 2026 ZFLIX — Личный выбор автора.
+</footer>
+
+<script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+    import { getAuth, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+    import { getFirestore, doc, getDoc } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+    const firebaseConfig = {
+        apiKey: "AIzaSyAX14JbMj9YTy4koLRg-JjA2LHsMwt9nDM",
+        authDomain: "zflix-46948.firebaseapp.com",
+        projectId: "zflix-46948",
+        storageBucket: "zflix-46948.firebasestorage.app",
+        messagingSenderId: "280835647904",
+        appId: "1:280835647904:web:58a14c25fee2502f7c5cc5",
+        measurementId: "G-8C5VWZDH51"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+    const db = getFirestore(app);
+
+    async function handleSignOut() {
+        try {
+            await signOut(auth);
+            window.location.reload();
+        } catch (error) {
+            console.error('Ошибка при выходе:', error);
+        }
+    }
+
+    onAuthStateChanged(auth, async (user) => {
+        const navAuthBlock = document.getElementById('nav-auth-block');
+        if (!navAuthBlock) return;
+
+        if (user) {
+            const userDocRef = doc(db, 'users', user.uid);
+            let username = "Пользователь";
+            
+            try {
+                const userDoc = await getDoc(userDocRef);
+                if (userDoc.exists()) {
+                    username = userDoc.data().username || username;
+                }
+            } catch (error) {
+                console.error("Ошибка чтения Firestore:", error);
+            }
+
+            navAuthBlock.innerHTML = `
+                <div class="user-greeting" style="font-size: 18px; color: #ccc; display: inline-block; margin-right: 15px; font-family: sans-serif;">
+                    Привет, <span style="color: #007BFF; font-weight: bold;">${username}</span>!
+                </div>
+                <button class="auth-btn" id="nav-logout-btn">Выйти</button>
+            `;
+            
+            document.getElementById('nav-logout-btn').addEventListener('click', handleSignOut);
+        } else {
+            navAuthBlock.innerHTML = `<a href="auth.html" class="auth-btn">Войти</a>`;
+        }
+    });
+</script>
+
+</body>
+</html>
